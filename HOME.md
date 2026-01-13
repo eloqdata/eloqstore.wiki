@@ -5,3 +5,14 @@ EloqStore is a persistent key/value storage engine where keys and values are arb
 EloqStore leverages coroutine-based execution and asynchronous I/O (e.g., io_uring) to maximize parallelism and minimize blocking, allowing it to fully exploit the I/O capabilities of modern devices. It integrates with object storage systems (such as AWS S3 or Google Cloud Storage) to persist data beyond local storage without impeding foreground performance.
 
 EloqStore was originally developed to serve as the storage engine under the Data Substrate architecture, focusing on low-latency reads and high-throughput batch writes. It can also be used independently as the storage layer in other systems.
+
+## Features
+- Designed for multi-core servers with coroutine + io_uring scheduling
+- Built around modern NVMe SSDs with optional object storage tiers
+- High-concurrency, low-latency reads on cache-miss workloads
+- Batch write throughput for checkpoint-style flushes without read stalls
+- Multi-disk aware layout that stripes data across local paths or cloud prefixes
+- Cost-efficient design that pairs fast local cache with durable object storage
+
+## Blog
+- [Coroutines & Async Programming in EloqStore](https://www.eloqdata.com/blog/2025/09/26/coroutines-async-programming)
