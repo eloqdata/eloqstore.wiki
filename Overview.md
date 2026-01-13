@@ -25,7 +25,7 @@ EloqStore lives beneath EloqData's Data Substrate, which owns caching, concurren
 ## Non-Goals
 - Deep dives into data structures—the focus here is architectural intent, not page layouts or compaction internals.
 - Benchmark tables or micro-bench numbers (they belong in dedicated perf reports).
-- API minutiae—the [API Usage Guide](API) covers request semantics separately.
+- API minutiae—the [API Usage Guide](API-Usage-Guide) covers request semantics separately.
 
 ## Core Features
 - **Batch write pipeline** with strict key ordering, caller-managed timestamps, and TTL-aware entries to support high-throughput ingestion.
@@ -36,6 +36,6 @@ EloqStore lives beneath EloqData's Data Substrate, which owns caching, concurren
 - **Multi-path storage layout**: a single instance can stripe data across multiple local paths automatically; in cloud/object storage mode it partitions files under different prefixes, making it easy to assign ranges to distinct nodes and scale out horizontally.
 
 ## Tooling & Ecosystem
-- **APIs**: Native C++ interface (see `eloqstore/include/eloq_store.h` and the [API Usage Guide](API)) with sync/async requests and INI-based configuration (`benchmark/opts_append.ini`).
+- **APIs**: Native C++ interface (see `eloqstore/include/eloq_store.h` and the [API Usage Guide](API-Usage-Guide)) with sync/async requests and INI-based configuration (`benchmark/opts_append.ini`).
 - **Examples & Benchmarks**: `examples/basic_example.cpp`, `benchmark/simple_bench`, and `micro-bench/` provide ready-to-run workloads for validation and tuning.
 - **Downstream integrations**: EloqStore powers Redis/Valkey-compatible services, MongoDB-wire compatible document stores, relational SQL fronts, and native vector search modules.
