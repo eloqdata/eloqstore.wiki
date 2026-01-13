@@ -1,5 +1,3 @@
-# EloqStore API Usage Guide
-
 This guide summarizes how to issue the request types defined in `eloqstore/include/eloq_store.h`. Every operation derives from `KvRequest`, so they expose helpers such as `TableId()`, `Error()`, and `IsDone()`, and they work with both synchronous (`ExecSync`) and asynchronous (`ExecAsyn`) execution paths. Snippets below assume an initialized `eloqstore::EloqStore` plus a partition handle `eloqstore::TableIdent tbl{"demo", 0};`.
 
 ## Request Lifecycle Basics

@@ -1,4 +1,4 @@
-**Contents**
+'''Contents'''
 
-- [EloqStore Wiki](Home)
-- [API Usage Guide](API)
+* [[Home | EloqStore Wiki]]
+* [[API Usage Guide | API Usage Guide]]
