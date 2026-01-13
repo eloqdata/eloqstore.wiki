@@ -1,2 +1,3 @@
-# Contents
+**Contents**
+
 - [EloqStore Wiki](Home)
