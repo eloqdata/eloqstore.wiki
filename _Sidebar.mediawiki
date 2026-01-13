@@ -1,4 +1,5 @@
 '''Contents'''
 
 * [[Home | EloqStore Wiki]]
+* [[Overview | Overview]]
 * [[API Usage Guide | API Usage Guide]]
