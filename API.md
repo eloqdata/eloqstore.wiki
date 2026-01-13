@@ -8,6 +8,31 @@ This guide summarizes how to issue the request types defined in `eloqstore/inclu
 - Execute through `store.ExecSync(&req)` to block or `store.ExecAsyn(&req, user_data, callback)` to run in the background.
 - Inspect results via type-specific members and always check `req.Error()` for `KvError::NoError` before consuming the payload.
 
+## Starting EloqStore
+`eloqstore/examples/basic_example.cpp` shows the minimum wiring needed to bring the engine up and issue requests:
+
+```cpp
+eloqstore::KvOptions opts;
+opts.store_path = {"/tmp/eloq_store"};  // directory per shard/partition
+opts.num_threads = 1;                    // spawns 1 shard thread
+eloqstore::TableIdent tbl{"t1", 1};     // logical table + partition id
+
+eloqstore::EloqStore store(opts);
+if (store.Start() != eloqstore::KvError::NoError) {
+  throw std::runtime_error("Failed to start EloqStore");
+}
+
+// … submit BatchWriteRequest / ReadRequest etc …
+
+store.Stop();
+```
+
+Key points:
+- Always set `KvOptions::store_path` (vector of local directories) and choose `num_threads` to match your CPU/shard count.
+- Build a `TableIdent` with the logical table name and partition id you plan to address.
+- Call `Start()` once per process, then issue any mix of sync/async requests. Call `Stop()` during shutdown to flush background workers cleanly.
+- For the full option list and detailed comments, see the [KvOptions reference](https://github.com/eloqdata/eloqstore/blob/main/include/kv_options.h).
+
 ## BatchWriteRequest
 `BatchWriteRequest` is the high-throughput mutation primitive. Each `WriteDataEntry` carries `key`, `value`, a caller-supplied `timestamp`, a `WriteOp` (`Upsert` or `Delete`), and an optional `expire_ts` (0 = never expire).
 
@@ -137,7 +162,3 @@ eloqstore::ArchiveRequest archive;
 archive.SetTableId(tbl);
 store.ExecSync(&archive);
 ```
-
-## Next Steps
-- More samples live in `eloqstore/examples/basic_example.cpp` and `EloqStore Interface Quickstart.md`.
-- Administrative requests share the same lifecycle hooks; mix sync/async execution as needed for your service threads.
