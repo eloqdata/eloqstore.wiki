@@ -1,3 +1,0 @@
-**Contents**
-
-- [EloqStore Wiki](Home)
