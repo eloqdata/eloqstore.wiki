@@ -2,4 +2,5 @@
 
 * [[Home | EloqStore Wiki]]
 * [[Overview | Overview]]
+* [[EloqStore FAQ | EloqStore FAQ]]
 * [[API Usage Guide | API Usage Guide]]
