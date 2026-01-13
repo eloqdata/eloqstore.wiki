@@ -1,5 +1,3 @@
-# EloqStore Overview
-
 EloqStore is a hybrid-tier key-value storage engine that combines NVMe SSDs with S3-compatible object storage to deliver memory-like latency at disk economics. Built in modern C++, it underpins EloqData products (EloqKV, EloqDoc, EloqSQL) by providing predictable performance, copy-on-write semantics, and cloud-native durability.
 
 ## Architecture Highlights
@@ -10,7 +8,7 @@ EloqStore is a hybrid-tier key-value storage engine that combines NVMe SSDs with
 - **Object storage first**: append-optimized data files stream to S3/MinIO-compatible backends with intelligent caching, archive snapshots, and tier-aware garbage collection.
 
 ## Position in the Stack
-EloqStore sits beneath EloqData’s Data Substrate, which is the layer responsible for caching, concurrency control, and durability across EloqKV/EloqDoc/EloqSQL. The query engines talk to Data Substrate; only cache misses and checkpoint flushes reach EloqStore. This division lets the storage engine focus on predictable cold-read latency and high-throughput batch ingest instead of juggling transaction logs or distributed caches. Persistent object storage (S3/GCS) is treated as the authoritative record, while local NVMe acts as a cache and staging area.
+EloqStore lives beneath EloqData's Data Substrate, which owns caching, concurrency control, and durability duties for EloqKV/EloqDoc/EloqSQL. Query engines interact only with Data Substrate; EloqStore is invoked exclusively on cache misses or when checkpoint writers flush accumulated changes. It therefore does not implement distributed caching or transaction coordination—its mandate is to serve low-latency miss reads and absorb high-throughput checkpoint batches without perturbing readers. When cloud/object storage is enabled it becomes the source of truth with local NVMe acting as a cache/staging tier; in local-only deployments the NVMe-resident data is the durable store.
 
 ## Design Philosophy
 - **NVMe-first**: prioritize local NVMe bandwidth/IOPS and treat DRAM as a cache that already lives in Data Substrate. EloqStore leans on SSD-friendly B+-trees with predictable height and one I/O per lookup.
@@ -34,6 +32,8 @@ EloqStore sits beneath EloqData’s Data Substrate, which is the layer responsib
 - **Single-I/O point reads** thanks to cached upper B-tree layers and deterministic page layout.
 - **Zero-copy snapshots & agent branching** via copy-on-write manifests, enabling instant dataset forks for AI experimentation or multi-tenant isolation.
 - **Maintenance suite** (archive, compact, clean-expired) to keep append-only storage healthy in both local and cloud deployments.
+- **Shard-per-core execution**: partitions hash onto shards that each pin to a core, eliminating thread-pool tuning. Coroutine context switches are user-space and significantly cheaper than thread switches, so EloqStore sustains high NVMe IOPS with fewer CPU cycles and without workload-specific tuning—even if a carefully tuned thread pool could approach similar throughput.
+- **Multi-path storage layout**: a single instance can stripe data across multiple local paths automatically; in cloud/object storage mode it partitions files under different prefixes, making it easy to assign ranges to distinct nodes and scale out horizontally.
 
 ## Tooling & Ecosystem
 - **APIs**: Native C++ interface (see `eloqstore/include/eloq_store.h` and the [API Usage Guide](API)) with sync/async requests and INI-based configuration (`benchmark/opts_append.ini`).
