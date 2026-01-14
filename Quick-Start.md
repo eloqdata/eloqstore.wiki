@@ -1,5 +1,3 @@
-# EloqStore Quick Start
-
 Follow these steps to get a local EloqStore build, issue your first requests, and run unit tests.
 
 ## 1. Install Prerequisites

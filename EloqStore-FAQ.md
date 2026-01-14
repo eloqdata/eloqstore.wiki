@@ -1,5 +1,3 @@
-# EloqStore FAQ
-
 ## How does EloqStore avoid recursively updating parent nodes when writing B+ tree pages?
 Each B+ tree pointer stores a logical page ID rather than a raw physical address. A manifest tracks the mapping from logical IDs to physical pages:
 
