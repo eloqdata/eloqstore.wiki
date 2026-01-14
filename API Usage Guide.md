@@ -160,3 +160,22 @@ eloqstore::ArchiveRequest archive;
 archive.SetTableId(tbl);
 store.ExecSync(&archive);
 ```
+
+## Error Handling
+Every request returns a `KvError` (see `include/error.h`) via `ExecSync` and `req.Error()`.
+
+| Error | Description |
+| --- | --- |
+| `NoError` | Success. |
+| `NotFound` | Point operations (read/floor) or archives against empty partitions. |
+| `InvalidArgs` | Bad inputs such as unsorted batch writes or invalid scan ranges. |
+| `NotRunning` | Store was never started or already stopped. |
+| `EndOfFile` | Iterator-style calls (scan/TTL sweeps) reached the end of range. |
+| `OutOfSpace` | Host ran out of disk space; free capacity and retry. |
+| `OpenFileLimit` | File descriptor budget exhausted or io_uring buffer ring initialization failed; raise `ulimit -n`. |
+| `OutOfMem` | Buffer pool exhausted; enlarge the pool or shrink requests. |
+| `Busy` / `TryAgain` / `Timeout` | Transient backpressure (e.g., `-EBUSY`, throttling). |
+| `CloudErr` | Remote object store failure (S3/MinIO/GCS). |
+| `IoFail` | Local IO error reading/writing files. |
+| `Corrupted` | On-disk structure verification failed; repair/restore needed. |
+| `NoPermission` | Underlying operation returned `-EPERM`; check filesystem/cloud ACLs. |

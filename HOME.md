@@ -14,5 +14,11 @@ EloqStore was originally developed to serve as the storage engine under the Data
 - Multi-disk aware layout that stripes data across local paths or cloud prefixes
 - Cost-efficient design that pairs fast local cache with durable object storage
 
+## Getting Started
+- Start with the [Overview](Overview) for architecture, design philosophy, and assumptions.
+- Use the [API Usage Guide](API-Usage-Guide) to learn the core request types and execution patterns.
+- Check the [EloqStore FAQ](EloqStore-FAQ) for answers to common design/runtime questions.
+- Refer to `README.md` in the main repo for build instructions.
+
 ## Blog
 - [Coroutines & Async Programming in EloqStore](https://www.eloqdata.com/blog/2025/09/26/coroutines-async-programming)
