@@ -178,4 +178,4 @@ Every request returns a `KvError` (see `include/error.h`) via `ExecSync` and `re
 | `CloudErr` | Remote object store failure (S3/MinIO/GCS). |
 | `IoFail` | Local IO error reading/writing files. |
 | `Corrupted` | On-disk structure verification failed; repair/restore needed. |
-| `NoPermission` | Underlying operation returned `-EPERM`; check filesystem/cloud ACLs. |
+| `NoPermission` | Underlying operation returned `-EPERM`. |

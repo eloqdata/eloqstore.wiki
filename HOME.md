@@ -16,6 +16,7 @@ EloqStore was originally developed to serve as the storage engine under the Data
 
 ## Getting Started
 - Start with the [Overview](Overview) for architecture, design philosophy, and assumptions.
+- Follow the [Quick Start](Quick-Start) guide to install dependencies, build, and run the sample program.
 - Use the [API Usage Guide](API-Usage-Guide) to learn the core request types and execution patterns.
 - Check the [EloqStore FAQ](EloqStore-FAQ) for answers to common design/runtime questions.
 - Refer to `README.md` in the main repo for build instructions.
