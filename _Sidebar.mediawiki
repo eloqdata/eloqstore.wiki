@@ -6,7 +6,6 @@
 * [[EloqStore-FAQ | EloqStore FAQ]]
 * '''API & SDK'''
 ** [[API Usage Guide | API]]
-** '''SDK'''
-*** [[SDK-Rust | Rust SDK]]
-**** [[SDK-Rust-Quick-Start | Quick Start]]
-**** [[SDK-Rust-Usage-Guide | Usage Guide]]
+** [[SDK-Rust | Rust SDK]]
+*** [[SDK-Rust-Quick-Start | Quick Start]]
+*** [[SDK-Rust-Usage-Guide | Usage Guide]]
