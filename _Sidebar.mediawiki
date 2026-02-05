@@ -4,4 +4,8 @@
 * [[Overview | Overview]]
 * [[Quick-Start | Quick Start]]
 * [[EloqStore-FAQ | EloqStore FAQ]]
-* [[API Usage Guide | API Usage Guide]]
+* '''API & SDK'''
+** [[API Usage Guide | API]]
+** '''SDK'''
+*** [[SDK/Rust/Usage-Guide | Rust - Usage Guide]]
+*** [[SDK/Rust/Quick-Start | Rust - Quick Start]]
