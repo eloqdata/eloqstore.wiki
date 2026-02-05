@@ -7,5 +7,6 @@
 * '''API & SDK'''
 ** [[API Usage Guide | API]]
 ** '''SDK'''
-*** [[SDK/Rust/Usage-Guide | Rust - Usage Guide]]
-*** [[SDK/Rust/Quick-Start | Rust - Quick Start]]
+*** [[SDK/Rust | Rust SDK]]
+**** [[SDK/Rust/Quick-Start | Quick Start]]
+**** [[SDK/Rust/Usage-Guide | Usage Guide]]
