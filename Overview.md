@@ -38,6 +38,6 @@ EloqStore lives beneath EloqData's Data Substrate, which owns caching, concurren
 ## Tooling & Ecosystem
 - **APIs**: Native C++ interface (see `eloqstore/include/eloq_store.h` and the [API Usage Guide](API%20Usage%20Guide)) with sync/async requests and INI-based configuration (`benchmark/opts_append.ini`).
 - **SDKs**: Language-specific SDKs available:
-  - [Rust SDK](SDK/Rust/Quick-Start) - Quick Start | [Usage Guide](SDK/Rust/Usage-Guide)
+  - [Rust SDK](SDK-Rust-Quick-Start) - Quick Start | [Usage Guide](SDK-Rust-Usage-Guide)
 - **Examples & Benchmarks**: `examples/basic_example.cpp`, `benchmark/simple_bench`, and `micro-bench/` provide ready-to-run workloads for validation and tuning.
 - **Downstream integrations**: EloqStore powers Redis/Valkey-compatible services, MongoDB-wire compatible document stores, relational SQL fronts, and native vector search modules.

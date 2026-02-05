@@ -4,8 +4,8 @@ Welcome to the EloqStore Rust SDK documentation. The Rust SDK provides a safe an
 
 ## Quick Links
 
-- **[Quick Start](SDK/Rust/Quick-Start)** - Get started with the Rust SDK in minutes
-- **[Usage Guide](SDK/Rust/Usage-Guide)** - Comprehensive API documentation and examples
+- **[Quick Start](SDK-Rust-Quick-Start)** - Get started with the Rust SDK in minutes
+- **[Usage Guide](SDK-Rust-Usage-Guide)** - Comprehensive API documentation and examples
 
 ## Overview
 
@@ -25,16 +25,16 @@ Add EloqStore to your `Cargo.toml`:
 eloqstore = { git = "https://github.com/eloqdata/eloqstore.git" }
 ```
 
-See the [Quick Start](SDK/Rust/Quick-Start) guide for detailed installation instructions.
+See the [Quick Start](SDK-Rust-Quick-Start) guide for detailed installation instructions.
 
 ## Getting Started
 
-1. Start with the [Quick Start](SDK/Rust/Quick-Start) guide to set up your environment and run your first example
-2. Read the [Usage Guide](SDK/Rust/Usage-Guide) to learn about both API styles and their use cases
+1. Start with the [Quick Start](SDK-Rust-Quick-Start) guide to set up your environment and run your first example
+2. Read the [Usage Guide](SDK-Rust-Usage-Guide) to learn about both API styles and their use cases
 
 ## Resources
 
-- [Quick Start](SDK/Rust/Quick-Start) - Installation and first steps
-- [Usage Guide](SDK/Rust/Usage-Guide) - Complete API reference
+- [Quick Start](SDK-Rust-Quick-Start) - Installation and first steps
+- [Usage Guide](SDK-Rust-Usage-Guide) - Complete API reference
 - [API Usage Guide](../API%20Usage%20Guide) - Underlying C++ API documentation
 - [Overview](../Overview) - Architecture and design

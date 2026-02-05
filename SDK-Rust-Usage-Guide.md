@@ -35,7 +35,7 @@ eloqstore = { git = "https://github.com/eloqdata/eloqstore.git", branch = "main"
 eloqstore = { git = "https://github.com/eloqdata/eloqstore.git", tag = "v1.0.0" }
 ```
 
-For more installation instructions, refer to the [Quick Start](SDK/Rust/Quick-Start) guide.
+For more installation instructions, refer to the [Quick Start](SDK-Rust-Quick-Start) guide.
 
 ## Initialize EloqStore
 
@@ -570,6 +570,6 @@ fn main() -> Result<(), eloqstore::KvError> {
 
 ## More Resources
 
-- [Quick Start](SDK/Rust/Quick-Start) - Quick start guide
+- [Quick Start](SDK-Rust-Quick-Start) - Quick start guide
 - [API Usage Guide](API%20Usage%20Guide) - Underlying C++ API documentation
 - [Overview](Overview) - Architecture design overview

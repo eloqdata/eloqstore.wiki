@@ -24,7 +24,7 @@ EloqStore was originally developed to serve as the storage engine under the Data
 ## API & SDK
 - **[API](API%20Usage%20Guide)**: Core C++ API documentation
 - **SDK**: Language-specific SDKs
-  - **[Rust SDK](SDK/Rust/Quick-Start)**: Quick Start | [Usage Guide](SDK/Rust/Usage-Guide)
+  - **[Rust SDK](SDK-Rust-Quick-Start)**: Quick Start | [Usage Guide](SDK-Rust-Usage-Guide)
 
 ## Blog
 - [Coroutines & Async Programming in EloqStore](https://www.eloqdata.com/blog/2025/09/26/coroutines-async-programming)

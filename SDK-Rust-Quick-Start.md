@@ -209,7 +209,7 @@ cargo run --example cloud_storage
 
 ## Next Steps
 
-- Check out the [Usage Guide](SDK/Rust/Usage-Guide) for detailed API documentation and two API styles
+- Check out the [Usage Guide](SDK-Rust-Usage-Guide) for detailed API documentation and two API styles
 - Read the [API Usage Guide](API%20Usage%20Guide) to understand the underlying C++ API design
 - View the [Overview](Overview) to understand the architecture design
 
@@ -264,7 +264,7 @@ cargo run --example cloud_storage
 
 ## More Resources
 
-- [Usage Guide](SDK/Rust/Usage-Guide) - Detailed API usage guide
+- [Usage Guide](SDK-Rust-Usage-Guide) - Detailed API usage guide
 - [API Usage Guide](API%20Usage%20Guide) - Underlying C++ API documentation
 - [EloqStore FAQ](EloqStore-FAQ) - Frequently asked questions
 - [Overview](Overview) - Architecture design overview
