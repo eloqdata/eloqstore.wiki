@@ -36,5 +36,5 @@ See the [Quick Start](SDK-Rust-Quick-Start) guide for detailed installation inst
 
 - [Quick Start](SDK-Rust-Quick-Start) - Installation and first steps
 - [Usage Guide](SDK-Rust-Usage-Guide) - Complete API reference
-- [API Usage Guide](../API%20Usage%20Guide) - Underlying C++ API documentation
-- [Overview](../Overview) - Architecture and design
+- [API Usage Guide](API%20Usage%20Guide) - Underlying C++ API documentation
+- [Overview](Overview) - Architecture and design
