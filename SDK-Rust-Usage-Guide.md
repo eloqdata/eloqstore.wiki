@@ -378,12 +378,12 @@ pub struct FloorResponse {
 
 | Feature | RocksDB-style API | Request Trait API |
 |------|------------------|-------------------|
-| **Ease of Use** | ⭐⭐⭐⭐⭐ Very concise | ⭐⭐⭐⭐ Requires more code |
-| **Type Safety** | ⭐⭐⭐⭐ Good | ⭐⭐⭐⭐⭐ Fully type-safe |
-| **Metadata Access** | ⭐⭐ Limited (scan and floor return partial metadata) | ⭐⭐⭐⭐⭐ Full access to timestamps and expiration times |
+| **Ease of Use** |  Very concise |  Requires more code |
+| **Type Safety** |  Good |  Fully type-safe |
+| **Metadata Access** |  Limited (scan and floor return partial metadata) |  Full access to timestamps and expiration times |
 | **Chained Calls** | ❌ Not supported | ✅ Supported (WriteRequest, ScanRequest) |
-| **Flexibility** | ⭐⭐⭐ Suitable for common scenarios | ⭐⭐⭐⭐⭐ Supports advanced configuration |
-| **Performance** | ⭐⭐⭐⭐⭐ Same | ⭐⭐⭐⭐⭐ Same |
+| **Flexibility** |  Suitable for common scenarios |  Supports advanced configuration |
+| **Performance** |  Same |  Same |
 
 ### Selection Recommendations
 
